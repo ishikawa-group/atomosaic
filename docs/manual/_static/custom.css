@@ -1,0 +1,3 @@
+html[data-theme="light"] { --pst-color-primary: #1c3177; --pst-color-link: #1c3177; --pst-color-secondary: #4e64a0; }
+html[data-theme="dark"] { --pst-color-primary: #a6b7d8; --pst-color-link: #a6b7d8; --pst-color-secondary: #d5deee; }
+iframe.structure { width: 100%; height: 460px; border: 1px solid var(--pst-color-border); border-radius: 8px; background: #eef2f6; }

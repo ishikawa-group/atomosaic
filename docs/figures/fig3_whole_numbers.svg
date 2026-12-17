@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="365.566875pt" height="264.376437pt" viewBox="0 0 365.566875 264.376437" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T18:06:33.233530</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 264.376437 
+L 365.566875 264.376437 
+L 365.566875 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="PathCollection_1">
+    <defs>
+     <path id="C0_0_b54154d485" d="M 0 4.873397 
+C 1.29244 4.873397 2.532119 4.359905 3.446012 3.446012 
+C 4.359905 2.532119 4.873397 1.29244 4.873397 -0 
+C 4.873397 -1.29244 4.359905 -2.532119 3.446012 -3.446012 
+C 2.532119 -4.359905 1.29244 -4.873397 0 -4.873397 
+C -1.29244 -4.873397 -2.532119 -4.359905 -3.446012 -3.446012 
+C -4.359905 -2.532119 -4.873397 -1.29244 -4.873397 0 
+C -4.873397 1.29244 -4.359905 2.532119 -3.446012 3.446012 
+C -2.532119 4.359905 -1.29244 4.873397 0 4.873397 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p5e5558834d)">
+     <use xlink:href="#C0_0_b54154d485" x="48.047823" y="115.96464" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p5e5558834d)">
+     <use xlink:href="#C0_0_b54154d485" x="48.047823" y="83.638437" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p5e5558834d)">
+     <use xlink:href="#C0_0_b54154d485" x="48.047823" y="51.312233" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p5e5558834d)">
+     <use xlink:href="#C0_0_b54154d485" x="80.374026" y="115.96464" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p5e5558834d)">
+     <use xlink:href="#C0_0_b54154d485" x="80.374026" y="83.638437" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p5e5558834d)">
+     <use xlink:href="#C0_0_b54154d485" x="80.374026" y="51.312233" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p5e5558834d)">
+     <use xlink:href="#C0_0_b54154d485" x="112.700229" y="115.96464" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p5e5558834d)">
+     <use xlink:href="#C0_0_b54154d485" x="112.700229" y="83.638437" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p5e5558834d)">
+     <use xlink:href="#C0_0_b54154d485" x="112.700229" y="51.312233" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #16213f" x="80.374026" y="34.967848" transform="rotate(-0 80.374026 34.967848)">Zr layer 1</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="PathCollection_2">
+    <defs>
+     <path id="C1_0_b207479c74" d="M 0 4.873397 
+C 1.29244 4.873397 2.532119 4.359905 3.446012 3.446012 
+C 4.359905 2.532119 4.873397 1.29244 4.873397 -0 
+C 4.873397 -1.29244 4.359905 -2.532119 3.446012 -3.446012 
+C 2.532119 -4.359905 1.29244 -4.873397 0 -4.873397 
+C -1.29244 -4.873397 -2.532119 -4.359905 -3.446012 -3.446012 
+C -4.359905 -2.532119 -4.873397 -1.29244 -4.873397 0 
+C -4.873397 1.29244 -4.359905 2.532119 -3.446012 3.446012 
+C -2.532119 4.359905 -1.29244 4.873397 0 4.873397 
+z
+"/>
+    </defs>
+    <g clip-path="url(#pf0ae2bd589)">
+     <use xlink:href="#C1_0_b207479c74" x="150.457234" y="115.96464" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#pf0ae2bd589)">
+     <use xlink:href="#C1_0_b207479c74" x="150.457234" y="83.638437" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#pf0ae2bd589)">
+     <use xlink:href="#C1_0_b207479c74" x="150.457234" y="51.312233" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#pf0ae2bd589)">
+     <use xlink:href="#C1_0_b207479c74" x="182.783437" y="115.96464" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#pf0ae2bd589)">
+     <use xlink:href="#C1_0_b207479c74" x="182.783437" y="83.638437" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#pf0ae2bd589)">
+     <use xlink:href="#C1_0_b207479c74" x="182.783437" y="51.312233" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#pf0ae2bd589)">
+     <use xlink:href="#C1_0_b207479c74" x="215.109641" y="115.96464" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#pf0ae2bd589)">
+     <use xlink:href="#C1_0_b207479c74" x="215.109641" y="83.638437" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#pf0ae2bd589)">
+     <use xlink:href="#C1_0_b207479c74" x="215.109641" y="51.312233" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #16213f" x="182.783437" y="13.658672" transform="rotate(-0 182.783437 13.658672)">3 × 3 slab, 20% Y: infeasible, 5.4 Y requested; nearest workable: 4 or 8 Y</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #16213f" x="182.783437" y="34.967848" transform="rotate(-0 182.783437 34.967848)">Zr layer 2</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="PathCollection_3">
+    <defs>
+     <path id="C2_0_02e0dd3127" d="M 0 4.873397 
+C 1.29244 4.873397 2.532119 4.359905 3.446012 3.446012 
+C 4.359905 2.532119 4.873397 1.29244 4.873397 -0 
+C 4.873397 -1.29244 4.359905 -2.532119 3.446012 -3.446012 
+C 2.532119 -4.359905 1.29244 -4.873397 0 -4.873397 
+C -1.29244 -4.873397 -2.532119 -4.359905 -3.446012 -3.446012 
+C -4.359905 -2.532119 -4.873397 -1.29244 -4.873397 0 
+C -4.873397 1.29244 -4.359905 2.532119 -3.446012 3.446012 
+C -2.532119 4.359905 -1.29244 4.873397 0 4.873397 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p13f3ec7143)">
+     <use xlink:href="#C2_0_02e0dd3127" x="252.866646" y="115.96464" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p13f3ec7143)">
+     <use xlink:href="#C2_0_02e0dd3127" x="252.866646" y="83.638437" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p13f3ec7143)">
+     <use xlink:href="#C2_0_02e0dd3127" x="252.866646" y="51.312233" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p13f3ec7143)">
+     <use xlink:href="#C2_0_02e0dd3127" x="285.192849" y="115.96464" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p13f3ec7143)">
+     <use xlink:href="#C2_0_02e0dd3127" x="285.192849" y="83.638437" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p13f3ec7143)">
+     <use xlink:href="#C2_0_02e0dd3127" x="285.192849" y="51.312233" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p13f3ec7143)">
+     <use xlink:href="#C2_0_02e0dd3127" x="317.519052" y="115.96464" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p13f3ec7143)">
+     <use xlink:href="#C2_0_02e0dd3127" x="317.519052" y="83.638437" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p13f3ec7143)">
+     <use xlink:href="#C2_0_02e0dd3127" x="317.519052" y="51.312233" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #16213f" x="285.192849" y="34.967848" transform="rotate(-0 285.192849 34.967848)">Zr layer 3</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="PathCollection_4">
+    <defs>
+     <path id="C3_0_20df386844" d="M 0 4.873397 
+C 1.29244 4.873397 2.532119 4.359905 3.446012 3.446012 
+C 4.359905 2.532119 4.873397 1.29244 4.873397 -0 
+C 4.873397 -1.29244 4.359905 -2.532119 3.446012 -3.446012 
+C 2.532119 -4.359905 1.29244 -4.873397 0 -4.873397 
+C -1.29244 -4.873397 -2.532119 -4.359905 -3.446012 -3.446012 
+C -4.359905 -2.532119 -4.873397 -1.29244 -4.873397 0 
+C -4.873397 1.29244 -4.359905 2.532119 -3.446012 3.446012 
+C -2.532119 4.359905 -1.29244 4.873397 0 4.873397 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="48.047823" y="249.418148" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="48.047823" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="48.047823" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="48.047823" y="200.928843" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="64.210924" y="249.418148" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="64.210924" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="64.210924" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="64.210924" y="200.928843" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="80.374026" y="249.418148" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="80.374026" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="80.374026" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="80.374026" y="200.928843" style="fill: #f28c28; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="96.537127" y="249.418148" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="96.537127" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="96.537127" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="96.537127" y="200.928843" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="112.700229" y="249.418148" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="112.700229" y="233.255046" style="fill: #f28c28; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="112.700229" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p9329aef345)">
+     <use xlink:href="#C3_0_20df386844" x="112.700229" y="200.928843" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #16213f" x="80.374026" y="187.170554" transform="rotate(-0 80.374026 187.170554)">Zr layer 1</text>
+   </g>
+  </g>
+  <g id="axes_5">
+   <g id="PathCollection_5">
+    <defs>
+     <path id="C4_0_be04660a3d" d="M 0 4.873397 
+C 1.29244 4.873397 2.532119 4.359905 3.446012 3.446012 
+C 4.359905 2.532119 4.873397 1.29244 4.873397 -0 
+C 4.873397 -1.29244 4.359905 -2.532119 3.446012 -3.446012 
+C 2.532119 -4.359905 1.29244 -4.873397 0 -4.873397 
+C -1.29244 -4.873397 -2.532119 -4.359905 -3.446012 -3.446012 
+C -4.359905 -2.532119 -4.873397 -1.29244 -4.873397 0 
+C -4.873397 1.29244 -4.359905 2.532119 -3.446012 3.446012 
+C -2.532119 4.359905 -1.29244 4.873397 0 4.873397 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="150.457234" y="249.418148" style="fill: #f28c28; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="150.457234" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="150.457234" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="150.457234" y="200.928843" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="166.620336" y="249.418148" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="166.620336" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="166.620336" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="166.620336" y="200.928843" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="182.783437" y="249.418148" style="fill: #f28c28; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="182.783437" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="182.783437" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="182.783437" y="200.928843" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="198.946539" y="249.418148" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="198.946539" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="198.946539" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="198.946539" y="200.928843" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="215.109641" y="249.418148" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="215.109641" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="215.109641" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p3ba56065cf)">
+     <use xlink:href="#C4_0_be04660a3d" x="215.109641" y="200.928843" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #16213f" x="182.783437" y="172.688672" transform="rotate(-0 182.783437 172.688672)">5 × 4 slab, 20% Y: feasible, 12 Y, 3 vacancies, 6 H</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #16213f" x="182.783437" y="187.170554" transform="rotate(-0 182.783437 187.170554)">Zr layer 2</text>
+   </g>
+  </g>
+  <g id="axes_6">
+   <g id="PathCollection_6">
+    <defs>
+     <path id="C5_0_c0b1e80deb" d="M 0 4.873397 
+C 1.29244 4.873397 2.532119 4.359905 3.446012 3.446012 
+C 4.359905 2.532119 4.873397 1.29244 4.873397 -0 
+C 4.873397 -1.29244 4.359905 -2.532119 3.446012 -3.446012 
+C 2.532119 -4.359905 1.29244 -4.873397 0 -4.873397 
+C -1.29244 -4.873397 -2.532119 -4.359905 -3.446012 -3.446012 
+C -4.359905 -2.532119 -4.873397 -1.29244 -4.873397 0 
+C -4.873397 1.29244 -4.359905 2.532119 -3.446012 3.446012 
+C -2.532119 4.359905 -1.29244 4.873397 0 4.873397 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="252.866646" y="249.418148" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="252.866646" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="252.866646" y="217.091945" style="fill: #f28c28; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="252.866646" y="200.928843" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="269.029748" y="249.418148" style="fill: #f28c28; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="269.029748" y="233.255046" style="fill: #f28c28; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="269.029748" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="269.029748" y="200.928843" style="fill: #f28c28; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="285.192849" y="249.418148" style="fill: #f28c28; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="285.192849" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="285.192849" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="285.192849" y="200.928843" style="fill: #f28c28; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="301.355951" y="249.418148" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="301.355951" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="301.355951" y="217.091945" style="fill: #f28c28; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="301.355951" y="200.928843" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="317.519052" y="249.418148" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="317.519052" y="233.255046" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="317.519052" y="217.091945" style="fill: #cbd3e3; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+    <g clip-path="url(#p01d6629ef4)">
+     <use xlink:href="#C5_0_c0b1e80deb" x="317.519052" y="200.928843" style="fill: #f28c28; stroke: #16213f; stroke-width: 0.5"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #16213f" x="285.192849" y="187.170554" transform="rotate(-0 285.192849 187.170554)">Zr layer 3</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5e5558834d">
+   <rect x="37.703437" y="40.967848" width="85.341176" height="85.341176"/>
+  </clipPath>
+  <clipPath id="pf0ae2bd589">
+   <rect x="140.112849" y="40.967848" width="85.341176" height="85.341176"/>
+  </clipPath>
+  <clipPath id="p13f3ec7143">
+   <rect x="242.522261" y="40.967848" width="85.341176" height="85.341176"/>
+  </clipPath>
+  <clipPath id="p9329aef345">
+   <rect x="37.703437" y="193.170554" width="85.341176" height="64.005882"/>
+  </clipPath>
+  <clipPath id="p3ba56065cf">
+   <rect x="140.112849" y="193.170554" width="85.341176" height="64.005882"/>
+  </clipPath>
+  <clipPath id="p01d6629ef4">
+   <rect x="242.522261" y="193.170554" width="85.341176" height="64.005882"/>
+  </clipPath>
+ </defs>
+</svg>

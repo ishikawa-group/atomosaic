@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+.venv/
+.DS_Store
+results/
+docs/archive/
+docs/_build/
+docs/manual/_static/3d/
+/build/

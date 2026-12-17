@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atomosaic"
+version = "0.1.0.dev0"
+description = "Build defect configurations in crystals and surfaces under chemical and spatial constraints"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Long Yang" }]
+dependencies = ["ase>=3.23", "numpy>=1.26", "scipy>=1.11", "spglib>=2.5", "ortools>=9.10"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+docs = ["sphinx>=7", "myst-parser>=3", "sphinx-book-theme>=1.1"]
+
+[project.scripts]
+atomosaic = "atomosaic.__main__:main"
+
+[tool.setuptools.package-data]
+atomosaic = ["viewer.html", "design.html"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+
+[tool.ruff.lint]
+select = ["F", "B", "E7", "E9", "E501", "UP", "SIM"]
+ignore = ["B007", "B905", "E731", "E741", "SIM115"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B023", "E501"]

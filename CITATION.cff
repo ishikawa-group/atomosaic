@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "There is no paper about AtoMosaic yet. For now, please cite the article below."
+type: software
+title: AtoMosaic
+abstract: >-
+  AtoMosaic builds defect structures for atomistic simulation: doped crystals, surfaces, grain boundaries and
+  disordered layers. The user chooses which sites may change and which rules must hold. It returns structures
+  that obey them, or says which rules conflict.
+authors:
+  - family-names: Yang
+    given-names: Long
+version: 0.1.0.dev0
+license: MIT
+repository-code: "https://github.com/ishikawa-group/atomosaic"
+keywords:
+  - atomistic simulation
+  - point defects
+  - doping
+  - surfaces
+  - grain boundaries
+preferred-citation:
+  type: article
+  title: "Comparing Neural-Network Potential Workflows for Proton Diffusion in Y-Doped BaZrO3"
+  authors:
+    - family-names: Yang
+      given-names: Long
+    - family-names: Ishikawa
+      given-names: Atsushi
+  journal: "ACS Omega"
+  year: 2026
+  doi: 10.1021/acsomega.6c04355

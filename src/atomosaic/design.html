@@ -1,0 +1,194 @@
+<style>
+body.design aside:not(#design) .nodesign{display:none}
+#design{width:330px;order:3;border-right:0;border-left:1px solid var(--line)}
+#design input:not([type=checkbox]),#design select{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:#fff;width:auto;min-width:0}
+#design input.n{width:54px}#design input.sym{width:58px}#design .row{align-items:center}#design h2{margin:20px 0 4px;font-size:14px}#design label{color:var(--dim)}
+#design button.main{background:var(--go);border-color:var(--go);color:#fff}
+#steplist{list-style:none;margin:4px 0;padding:0}#steplist li{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)}
+#steplist button{padding:0 7px}#message{color:var(--bad);white-space:pre-line}#message:empty{display:none}
+#check{border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--bg);margin:8px 0}#state{font-weight:600;color:var(--ink)}#state.good{color:#0b6b4f}#state.bad{color:var(--bad)}#report{white-space:pre-line}
+#slabs{display:grid;gap:4px;margin:6px 0}#slabs button{text-align:left;font-size:13px}#script{white-space:pre;overflow:auto;background:var(--bg);border-radius:6px;padding:8px;font:12px/1.5 ui-monospace,monospace;color:var(--ink)}
+#box{position:absolute;border:1.5px solid #0b8a6f;background:#0b8a6f22;pointer-events:none}canvas.pick{cursor:crosshair}
+#busy{position:absolute;right:14px;top:12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+@media(max-width:1000px){#design{width:290px}body.design aside:not(#design){width:210px}}
+@media(max-width:720px){body.design{height:auto;min-height:100vh}body.design main{height:60vh;flex:none}#design,body.design aside:not(#design){width:100%;height:auto;border:0}}
+</style>
+<aside id="design" aria-label="Design">
+<h1>Design</h1>
+<div class="row"><button id="dundo" disabled>Undo</button><button id="dredo" disabled>Redo</button><button id="dsave" disabled>Save design</button><label class="file">Open design<input id="dopen" type="file" accept=".json"></label></div>
+<p id="message" role="alert"></p>
+<div id="check" role="status" hidden><p id="state"></p><p id="report"></p></div>
+
+<h2>1. Start</h2>
+<div class="row"><label class="file">Open CIF, POSCAR, XYZ<input id="dfile" type="file"></label></div>
+<div class="row"><label><input type="checkbox" id="isslab"> The file is a slab (with vacuum)</label></div>
+
+<p>Or make a crystal:</p>
+<div class="row"><select id="type" aria-label="Crystal type"></select><input id="elements3" size="8" aria-label="Elements, such as Ba Zr O"></div>
+<div class="row"><label for="la">a</label><input class="n" id="la" type="number" step="0.01" min="1"><label for="lc" id="lclabel">c</label><input class="n" id="lc" type="number" step="0.01" min="1"><label>Å</label><button id="make">Make</button></div>
+
+<p>Or fill a box with an amorphous material:</p>
+<div class="row"><input id="glass" size="6" value="SiO2" aria-label="Formula"><input class="n" id="gatoms" type="number" min="2" value="300" aria-label="Number of atoms"><label>atoms</label><input class="n" id="gdens" type="number" min="0.1" step="0.1" value="2.2" aria-label="Density"><label>g/cm³</label><button id="makeglass">Make</button></div>
+
+<div id="rest" hidden>
+<h2>2. Cell</h2>
+<div class="row"><label>Repeat</label><input class="n" id="ra" type="number" min="1" value="2" aria-label="along a">×<input class="n" id="rb" type="number" min="1" value="2" aria-label="along b">×<input class="n" id="rc" type="number" min="1" value="2" aria-label="along c"><button id="dorepeat">Apply</button></div>
+<div class="row"><label for="strain">Strain (%)</label><input class="n" id="strain" type="number" step="0.5" value="1"><button id="dostrain">Apply</button></div>
+<div id="cut"><div class="row"><label for="thick">Surface, at least</label><input class="n" id="thick" type="number" min="2" value="10"><label>Å thick</label><button id="find">Find surfaces</button></div>
+<div class="row"><label for="index">Highest index</label><select id="index"><option>1</option><option>2</option></select><label for="vacuum">Vacuum</label><input class="n" id="vacuum" type="number" min="5" value="20"><label>Å</label></div><div id="slabs"></div></div>
+<div id="cover"><p>Cover the slab with an amorphous layer:</p>
+<div class="row"><input id="lglass" size="6" value="SiO2" aria-label="Formula of the layer"><input class="n" id="lthick" type="number" min="1" value="10" aria-label="Thickness"><label>Å,</label><input class="n" id="ldens" type="number" min="0.1" step="0.1" value="2.2" aria-label="Density of the layer"><label>g/cm³</label><select id="lside" aria-label="Side"><option>top</option><option>bottom</option></select><button id="dolayer">Add layer</button></div></div>
+
+<h2>3. Change atoms</h2>
+<div class="row"><button id="pickmode" aria-pressed="false">Select atoms</button><button id="none">Clear</button><select id="all" aria-label="Select all of one element"></select></div>
+<p id="chosen"></p>
+<div class="row"><label for="to">Replace by</label><input class="sym" id="to" list="symbols" placeholder="Y" maxlength="2"><button id="replace">Replace</button><button id="remove">Remove</button></div>
+<datalist id="symbols"></datalist>
+<p>Or let the program choose the places:</p>
+<div class="row"><input class="n" id="count" type="number" min="1" value="1" aria-label="Number of atoms"><select id="host" aria-label="Element to change"></select><label>→</label><input class="sym" id="dopant" list="symbols" placeholder="Y" maxlength="2" aria-label="New element; empty for a vacancy"><button id="add">Add</button></div>
+<div class="row"><label for="where">in</label><select id="where"><option value="all">the whole structure</option><option value="top">layers from the top</option><option value="bottom">layers from the bottom</option><option value="chosen">the selected atoms</option><option value="crystal">the crystal part</option><option value="amorphous">the amorphous part</option><option value="plane">a layer around a height</option></select><input class="sym" id="layers" value="1" aria-label="Layer numbers, such as 1,2" hidden></div>
+<div class="row" id="plane" hidden><label for="pz">Height along c, 0 to 1</label><input class="n" id="pz" type="number" min="0" max="1" step="0.05" value="0.5"><label>±</label><input class="n" id="pw" type="number" min="0.5" step="0.5" value="5" aria-label="Distance on each side"><label>Å, for example a grain boundary</label></div>
+<p>Leave the new element empty to make vacancies.</p>
+
+<h2>4. Rules</h2>
+<div class="row"><button id="balance">Balance the charge</button><label for="vac">with vacancies of</label><select id="vac"></select></div>
+<div class="row" id="wet"><label for="hydration">of which turned into protons</label><input class="n" id="hydration" type="number" min="0" max="100" value="0"><label>%</label></div>
+<div class="row"><label><input type="checkbox" id="vhere"> Vacancies only in the place chosen under 3</label></div>
+<div class="row"><label>Keep</label><select id="apart1"></select><label>and</label><select id="apart2"></select><button id="keep">apart</button></div>
+<div class="row"><label for="states">Oxidation states</label><input id="states" placeholder="Ce=4, Ti=4" size="13"><button id="setstates">Set</button></div>
+
+<h2>Steps</h2><ul id="steplist"></ul>
+
+<h2>5. Save</h2>
+<div class="row"><label for="n">Structures</label><input class="n" id="n" type="number" min="1" max="100" value="1"><label for="seed">Seed</label><input class="n" id="seed" type="number" min="0" value="0"><button id="again" title="Use the next seed">Other arrangement</button></div>
+<div class="row"><label for="fix">Fix the lowest</label><input class="n" id="fix" type="number" min="0" step="0.5" value="0"><label>Å of a slab</label></div>
+<div class="row"><button class="main" id="poscar">Download POSCAR</button><button id="xyz1">XYZ</button></div>
+<div class="row"><button id="zip">Download all (.zip)</button><select id="format" aria-label="Format of all structures"><option value="vasp">VASP</option><option value="extxyz">XYZ</option><option value="gpumd">GPUMD</option><option value="lammps">LAMMPS</option></select></div>
+<details><summary>Python script</summary><button id="copy">Copy</button><div id="script"></div></details>
+</div>
+</aside>
+<script>
+"use strict";
+(()=>{
+const boot=/*START*/null;let doc=null,info=null,past=[],future=[],turn=0;
+const empty={start:null,oxidation_states:{},steps:[],n:1,seed:0},clone=x=>JSON.parse(JSON.stringify(x)),CELL=["conventional","repeat","strain","surface","add_amorphous_layer"];
+document.body.classList.add("design");document.title="AtoMosaic design";document.querySelector("h1").textContent="View";
+// Moving atoms and opening other files would not be part of the design.
+for(const e of[$("file").parentElement.parentElement,$("move").parentElement,$("undo").parentElement,$("xyz")])e.classList.add("nodesign");
+for(const h of document.querySelectorAll("aside:not(#design) h2"))if(h.textContent==="Mouse")h.classList.add("nodesign");
+$("which").after($("png"));
+const busy=document.createElement("div");busy.id="busy";busy.textContent="Working …";busy.hidden=true;$("main").append(busy);
+for(const s in boot.types)$("type").append(new Option(s,s));$("symbols").append(...boot.symbols.map(s=>new Option(s,s)));
+const say=t=>$("message").textContent=t||"";
+async function ask(path,body){const r=await fetch(path,{method:"POST",headers:{"X-Key":boot.key},body:JSON.stringify(body)}).catch(()=>{throw Error("The program is not running any more. Start it again with: atomosaic design")});
+ if((r.headers.get("Content-Type")||"").includes("json")){const j=await r.json();if(j.error)throw Error(j.error);return j}if(!r.ok)throw Error(await r.text());return r}
+/** Ask for the structure of a new list of steps. It replaces the old one only when it can be built. */
+async function change(next,keep=true,note=""){const me=++turn;busy.hidden=false;say(note);
+ try{const got=await ask("/build",next);if(me!==turn)return false;if(keep){if(doc)past.push(doc);future=[]}const first=!doc||!info;doc=next;info=got;display(first);return true}
+ catch(e){if(me===turn)say(e.message);return false}finally{if(me===turn)busy.hidden=true}}
+function display(first){
+ const was=all.length?S():null,old=new Set(hidden);picked.clear();
+ if(first||!was){open_(info.frames);}
+ else{stop();all=info.frames.map(prepare);$("which").replaceChildren(...all.map((s,i)=>new Option(s.name,i)));cur=Math.min(cur,all.length-1);
+  if(resizedBy(was,S())){$("low").value=0;$("high").value=1000;hidden=new Set;view("a");fit()}else hidden=old;show(cur)}
+ forms();draw()}
+const resizedBy=(a,b)=>!a.cell!==!b.cell||a.cell&&a.cell.some((v,i)=>Math.hypot(...v.map((x,k)=>x-b.cell[i][k]))>.01);
+function fill(id,values,first){const e=$(id),v=e.value;e.replaceChildren(...(first?[new Option(first,"")]:[]),...values.map(x=>Array.isArray(x)?new Option(x[1],x[0]):new Option(x,x)));if([...e.options].some(o=>o.value===v))e.value=v}
+function forms(){
+ $("rest").hidden=$("check").hidden=false;const E=Object.keys(info.elements),hosts=E.filter(e=>e!=="H");
+ fill("all",E.map(e=>[e,`All ${e} (${info.elements[e]})`]),"Select all …");fill("host",hosts);
+ fill("vac",hosts);if(!$("vac").dataset.set&&E.includes("O"))$("vac").value="O";$("vac").dataset.set=1;$("wet").hidden=$("vac").value!=="O";
+ const new_=species();for(const id of["apart1","apart2"])fill(id,new_.length?new_:[["","–"]]);$("keep").disabled=!new_.length;
+ $("rc").disabled=info.surface;if(info.surface)$("rc").value=1;$("cut").hidden=info.surface||info.parts[0]==="amorphous";$("cover").hidden=!info.surface;
+ for(const o of $("where").options)if(o.value==="top"||o.value==="bottom")o.disabled=!info.surface;for(const o of $("where").options)if(o.value==="crystal"||o.value==="amorphous")o.disabled=info.parts.length<2;if($("where").selectedOptions[0].disabled)$("where").value="all";whereChanged();
+ $("fix").disabled=!info.surface;$("n").value=doc.n;$("seed").value=doc.seed;$("states").value=Object.entries(doc.oxidation_states).map(([k,v])=>`${k}=${v}`).join(", ");
+ $("dundo").disabled=!past.length;$("dredo").disabled=!future.length;$("dsave").disabled=false;
+ $("steplist").replaceChildren(...doc.steps.map((s,i)=>{const li=document.createElement("li"),t=document.createElement("span"),b=document.createElement("button");t.textContent=describe(s);b.textContent="×";b.setAttribute("aria-label","Remove step: "+describe(s));
+  b.onclick=()=>{const d=clone(doc);d.steps.splice(i,1);change(CELL.includes(s.kind)?settle(d):d,true,lost)};li.append(t,b);return li}));
+ if(!doc.steps.length){const li=document.createElement("li");li.textContent="None yet.";$("steplist").append(li)}
+ const bad=info.status==="infeasible",st=$("state");st.className=bad?"bad":info.status==="feasible"?"good":"";
+ st.textContent=info.status==="feasible"?"Possible":bad?"Not possible":info.status?"Not decided in time":"No defects yet";
+ if(info.charge!==null)st.textContent+=info.charge?`, total charge ${info.charge>0?"+":""}${info.charge}`:", neutral";
+ const count=info.defects?Object.entries(info.defects).filter(x=>x[1]).map(([k,v])=>`${v} ${k}`).join(", "):"";
+ $("report").textContent=[count,...info.report,info.suggestions?.length?`Numbers of dopants that would work: ${info.suggestions.join(", ")}`:"",...info.warnings].filter(Boolean).join("\n");
+ $("poscar").disabled=$("xyz1").disabled=$("zip").disabled=$("again").disabled=!!info.status&&info.status!=="feasible";if(!info.status)$("zip").disabled=$("again").disabled=true;
+ $("script").textContent=info.script;chosen()}
+function species(){const out=new Set;for(const s of doc.steps){if(s.kind==="pick")s.to==="vacancy"?s.sites.forEach(i=>out.add("V_"+info.symbols[i])):out.add(s.to);
+  if(s.kind==="random")out.add(s.dopant);if(s.kind==="vacancies")out.add("V_"+s.element);if(s.kind==="compensate"){out.add("V_"+s.vacancy);if(+s.hydration.split("/")[0])out.add("H")}}return[...out]}
+const place=r=>!r?"":r[0]==="layers"?`, ${r[1][0]} layers ${r[1][1].join(", ")} from the ${r[1][2]}`:r[0]==="part"?`, in the ${r[1][0]} part`:r[0]==="near_plane"?`, within ${r[1][1]} Å of height ${r[1][0]}`:`, among ${r[1][0].length} selected sites`;
+function describe(s){switch(s.kind){case"conventional":return"Conventional cell";case"repeat":return`Repeat ${s.repeats.join(" × ")}`;case"strain":return`Strain ${+(100*s.amount).toFixed(3)} %`;
+ case"surface":return`Surface (${s.miller.join(" ")}), ${s.top} on top, ${s.planes} planes`;case"add_amorphous_layer":return`Amorphous ${s.composition}, ${s.thickness_A} Å, ${s.side}`;case"pick":return s.to==="vacancy"?`Remove ${s.sites.length} selected`:`${s.sites.length} selected → ${s.to}`;
+ case"random":return`${s.count} ${s.host} → ${s.dopant}${place(s.region)}`;case"vacancies":return`${s.count} ${s.element} vacancies${place(s.region)}`;
+ case"compensate":return`Balance with ${s.vacancy} vacancies${s.hydration==="0"?"":`, ${+(100*s.hydration.split("/")[0]/s.hydration.split("/")[1]).toFixed(2)} % protons`}${place(s.region)}`;case"apart":return`Keep ${s.a} and ${s.b} apart`;case"fill":return"Partial occupancies of the file"}return s.kind}
+// Site numbers change with the cell, so sites chosen by hand cannot be kept.
+let lost="";
+function settle(d){const n=d.steps.length,byHand=s=>s.kind==="pick"||s.region&&s.region[0]==="ids";d.steps=d.steps.filter(s=>!byHand(s));lost=d.steps.length<n?"The atoms changed, so the sites selected by hand were removed from the steps. Undo brings them back.":"";return d}
+function cellStep(step){const d=clone(doc);let at=d.steps.findIndex(s=>!CELL.includes(s.kind));if(at<0)at=d.steps.length;d.steps.splice(at,0,step);change(settle(d),true,lost)}
+function rule(step,drop){const d=clone(doc);if(drop)d.steps=d.steps.filter(s=>!drop(s));d.steps.push(step);return change(d)}
+const whole=(id,low=1)=>{const v=+$(id).value;if(!Number.isInteger(v)||v<low){throw Error("Use whole numbers of at least "+low+".")}return v};
+const symbol=id=>{const t=$(id).value.trim(),s=t.charAt(0).toUpperCase()+t.slice(1).toLowerCase();if(t&&!boot.symbols.includes(s))throw Error(`${t} is not an element.`);return s};
+const on=(id,f)=>$(id).onclick=async()=>{say();try{await f()}catch(e){say(e.message)}};
+
+// ---- start ----
+const begin=start=>{const d={...clone(empty),start};return change(d)};
+async function beginFile(start){if(!await begin(start))return;if(info.mixed)say("The file has partly occupied sites. Make the cell large enough; the mixture is then set with the step below.");if(info.mixed)offerFill()}
+function offerFill(){const b=document.createElement("button");b.textContent="Set the occupancies of the file";b.onclick=()=>rule({kind:"fill"},s=>s.kind==="fill");$("message").append(document.createElement("br"),b)}
+$("dfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f)beginFile({name:f.name,text:await f.text(),surface:$("isslab").checked})};
+const typed=()=>{const[e,a,c]=boot.types[$("type").value];$("elements3").value=e;$("la").value=a;$("lc").value=c??"";$("lc").hidden=$("lclabel").hidden=c===null};$("type").onchange=typed;typed();
+on("make",()=>begin({type:$("type").value,elements:$("elements3").value.split(/[\s,]+/).filter(Boolean),a:+$("la").value,c:$("lc").hidden?null:+$("lc").value}));
+$("dopen").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(!d.start||!Array.isArray(d.steps))throw 0;change({...clone(empty),...d})}catch{say(f.name+" is not a saved design.")}};
+on("makeglass",()=>begin({amorphous:$("glass").value.trim(),n_atoms:whole("gatoms"),density_g_cm3:+$("gdens").value,seed:0}));
+// ---- cell ----
+on("dolayer",()=>cellStep({kind:"add_amorphous_layer",composition:$("lglass").value.trim(),thickness_A:+$("lthick").value,density_g_cm3:+$("ldens").value,side:$("lside").value,seed:0}));
+on("dorepeat",()=>{const r=[whole("ra"),whole("rb"),info.surface?1:whole("rc")];cellStep({kind:"repeat",repeats:r})});
+on("dostrain",()=>{const v=+$("strain").value;if(!v)throw Error("Give a strain in percent.");cellStep({kind:"strain",amount:v/100})});
+on("find",async()=>{busy.hidden=false;$("slabs").replaceChildren();try{const got=await ask("/surfaces",{...doc,max_index:+$("index").value,min_thickness_A:+$("thick").value});
+ $("slabs").replaceChildren(...got.slabs.map(s=>{const b=document.createElement("button");b.textContent=s.text;b.onclick=()=>{const d=clone(doc),had=d.steps.filter(x=>x.kind==="repeat");d.steps=d.steps.filter(x=>x.kind!=="repeat");
+  if(got.conventional)d.steps.unshift({kind:"conventional"});const r=had.length===1?had[0].repeats.slice(0,2):[2,2];let at=d.steps.findIndex(x=>!CELL.includes(x.kind));if(at<0)at=d.steps.length;
+  d.steps.splice(at,0,{kind:"surface",...s.options,repeat_xy:r,vacuum_total_A:+$("vacuum").value});change(settle(d),true,lost).then(ok=>{if(ok)$("slabs").replaceChildren()})};return b}));
+ if(!got.slabs.length)$("slabs").textContent="No slab without a dipole was found. Try a higher index."}finally{busy.hidden=true}});
+// ---- choose atoms ----
+const box=document.createElement("div");box.id="box";box.hidden=true;$("main").append(box);
+const rotating=setMode;setMode=m=>{rotating(m);$("pickmode").setAttribute("aria-pressed",m==="pick");C.classList.toggle("pick",m==="pick");if(m==="pick")$("hint").textContent="Click atoms or draw a box. Alt-drag to rotate. Click again to remove from the selection"};
+on("pickmode",()=>setMode(mode==="pick"?"rotate":"pick"));on("none",()=>{picked.clear();chosen();draw()});
+const own=i=>S().site_id[i]>=0;
+$("all").onchange=e=>{const s=e.target.value;e.target.value="";if(!s)return;S().symbols.forEach((x,i)=>{if(own(i)&&visible(i)&&info.symbols[S().site_id[i]]===s)picked.add(i)});chosen();draw()};
+pickBox=d=>{box.hidden=Math.hypot(d.x-d.x0,d.y-d.y0)<4;Object.assign(box.style,{left:Math.min(d.x,d.x0)+"px",top:Math.min(d.y,d.y0)+"px",width:Math.abs(d.x-d.x0)+"px",height:Math.abs(d.y-d.y0)+"px"})};
+pickEnd=d=>{box.hidden=true;if(Math.hypot(d.x-d.x0,d.y-d.y0)<4){const i=hit(d.x0,d.y0);if(i>=0){if(!own(i))say("Protons and adsorbates belong to another atom and cannot be changed directly.");else picked.has(i)?picked.delete(i):picked.add(i);sel=i;panel()}}
+ else for(const[i,x,y]of drawn)if(own(i)&&visible(i)&&x>=Math.min(d.x,d.x0)&&x<=Math.max(d.x,d.x0)&&y>=Math.min(d.y,d.y0)&&y<=Math.max(d.y,d.y0))picked.add(i);chosen();draw()};
+const showing=show;show=k=>{if(k!==cur)picked.clear();showing(k);if(info)chosen()};
+const sites=()=>[...picked].map(i=>S().site_id[i]).sort((a,b)=>a-b);
+function chosen(){const n={};for(const i of picked)n[S().symbols[i]]=(n[S().symbols[i]]||0)+1;$("chosen").textContent=picked.size?"Selected: "+Object.entries(n).map(([e,c])=>`${c} ${e}`).join(", "):"Nothing selected.";$("replace").disabled=$("remove").disabled=!picked.size}
+on("replace",()=>{const to=symbol("to");if(!to)throw Error("Give the new element.");return rule({kind:"pick",sites:sites(),to})});
+on("remove",()=>rule({kind:"pick",sites:sites(),to:"vacancy"}));
+function whereChanged(){$("plane").hidden=$("where").value!=="plane";$("layers").hidden=!["top","bottom"].includes($("where").value)}$("where").onchange=whereChanged;
+function region_(host){const w=$("where").value;let region=null;
+ if(w==="crystal"||w==="amorphous")region=["part",[w]];
+ else if(w==="plane"){const z=+$("pz").value,d=+$("pw").value;if(!(z>=0&&z<=1&&d>0))throw Error("Give a height from 0 to 1 and a distance above 0.");region=["near_plane",[z,d]]}
+ else if(w==="chosen"){if(!picked.size)throw Error("Select atoms first.");region=["ids",[sites()]]}
+ else if(w!=="all"){const k=$("layers").value.split(/[ ,]+/).filter(Boolean).map(Number);if(!k.length||k.some(x=>!Number.isInteger(x)||x<1))throw Error("Give layer numbers such as 1,2.");region=["layers",[host,k,w,.8]]}
+ return region}
+on("add",()=>{const host=$("host").value,dopant=symbol("dopant"),count=whole("count"),region=region_(host);
+ return rule(dopant?{kind:"random",host,dopant,count,region}:{kind:"vacancies",element:host,count,region},dopant?null:s=>s.kind==="vacancies"&&s.element===host)});
+// ---- rules ----
+const share=h=>{let a=Math.round(h*100),b=10000;const g=(x,y)=>y?g(y,x%y):x,d=g(a,b);return`${a/d}/${b/d}`};
+$("vac").onchange=()=>$("wet").hidden=$("vac").value!=="O";
+on("balance",()=>{const v=$("vac").value,h=v==="O"?+$("hydration").value:0;if(!(h>=0&&h<=100))throw Error("Give 0 to 100 %.");return rule({kind:"compensate",vacancy:v,region:$("vhere").checked?region_(v):null,hydration:h?share(h):"0"},s=>s.kind==="compensate")});
+on("keep",()=>rule({kind:"apart",a:$("apart1").value,b:$("apart2").value}));
+on("setstates",()=>{const o={};for(const w of $("states").value.split(/[,;]+/).map(x=>x.trim()).filter(Boolean)){const m=w.match(/^([A-Z][a-z]?)\s*[=:]?\s*([+-]?\d+)$/);if(!m)throw Error(`Cannot read "${w}". Write for example Ce=4.`);o[m[1]]=+m[2]}const d=clone(doc);d.oxidation_states=o;return change(d)});
+// ---- history ----
+const walk=(from,to)=>async()=>{if(!from().length)return;const next=from().at(-1),now=doc;if(await change(next,false)){from().pop();to().push(now);forms()}};
+$("dundo").onclick=walk(()=>past,()=>future);$("dredo").onclick=walk(()=>future,()=>past);
+// ---- save ----
+for(const id of["n","seed"])$(id).onchange=()=>{say();try{const d=clone(doc);d[id]=whole(id,id==="n"?1:0);change(d)}catch(e){say(e.message);$(id).value=doc[id]}};
+on("again",()=>{const d=clone(doc);d.seed+=1;return change(d)});
+const give=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+async function download(extra){busy.hidden=false;try{const r=await ask("/export",{...doc,fix_A:info.surface?+$("fix").value:0,...extra});give(await r.blob(),r.headers.get("X-File-Name"))}finally{busy.hidden=true}}
+on("poscar",()=>download({one:cur,format:"vasp"}));on("xyz1",()=>download({one:cur,format:"extxyz"}));on("zip",()=>download({format:$("format").value}));
+$("dsave").onclick=()=>give(new Blob([JSON.stringify(doc,null,1)],{type:"application/json"}),"design.json");
+on("copy",()=>navigator.clipboard.writeText(info.script));
+document.addEventListener("keydown",e=>{if(["INPUT","SELECT"].includes(e.target.tagName)||!(e.ctrlKey||e.metaKey)||e.key.toLowerCase()!=="z")return;e.preventDefault();e.stopImmediatePropagation();(e.shiftKey?$("dredo"):$("dundo")).click()},true);
+$("summary").textContent="Open a file or make a crystal on the right.";
+if(boot.start)beginFile(boot.start);
+})();
+</script>
