@@ -90,6 +90,11 @@ class Pool:
         return replace(self, configurations=out, calls=[*self.calls, {"call": "orientations", "n": n, "seed": seed}],
                        stopped=f"up to {n} O-H arrangements for each of {len(self)} structures; {self.stopped}")
 
+    def methods(self, versions: bool = True) -> str:
+        """A draft paragraph for the methods section of a paper; see ``methods_text``. Edit it before you use it."""
+        from .methods_text import methods_text
+        return methods_text(self, versions)
+
     def relax(self, calculator, **options):
         """Relax every structure; see ``relax_all``."""
         from .relax import relax_all
@@ -237,4 +242,7 @@ def _records(result, folder: Path, rows: list[dict], lines: list[str], closing: 
     recipe = {"steps": result.steps, "calls": result.calls, "oxidation_states": result.builder.oxidation_states,
               "versions": versions(), "ids": [c.id for _, c in result.named()], "start": to_json(first, not first.pbc[2])}
     (folder / "recipe.json").write_text(json.dumps(recipe, indent=2), encoding="utf-8")
-    (folder / "report.md").write_text("\n".join(["# AtoMosaic report", "", *lines, "", "```", str(result.plan), "```", "", closing, ""]), encoding="utf-8")
+    from .methods_text import methods_text
+    (folder / "report.md").write_text("\n".join(["# AtoMosaic report", "", *lines, "", "```", str(result.plan), "```", "", closing, "",
+                                                 "## Draft methods text", "", "Check and edit this before you use it.", "", methods_text(result), ""]),
+                                      encoding="utf-8")

@@ -19,10 +19,11 @@ class Supercell:
         return f"{self.atoms} atoms ({self.cells} cells), images {self.distance_A:.2f} A apart: repeat({self.matrix})"
 
 
-def find_supercells(atoms: Atoms, surface: bool, max_atoms: int, multiple: int = 1) -> list[Supercell]:
+def find_supercells(atoms: Atoms, surface: bool, max_atoms: int, multiple: int = 1, every_size: bool = False) -> list[Supercell]:
     """For growing size, every supercell whose images are farther apart than in all smaller ones.
 
     All supercells of each size are searched. ``multiple`` keeps only sizes that are a multiple of this number.
+    With ``every_size`` the best supercell of every size is kept, even when a smaller one is better.
     A slab is repeated in its plane only.
     """
     size = 2 if surface else 3
@@ -52,8 +53,8 @@ def find_supercells(atoms: Atoms, surface: bool, max_atoms: int, multiple: int =
             if hit.all():  # the last ones have the longest shortest translation
                 break
             left = left[~hit]
-        if distance > best + 1e-6:
-            best = distance
+        if distance > best + 1e-6 or every_size:
+            best = max(best, distance)
             choices = [_reduce(h, cell, atoms, size) for h in left[np.argsort([np.triu(h, 1).sum() for h in left], kind="stable")[:40]]]
             matrix = min(choices, key=lambda m: (_skew(m @ cell), np.abs(m).sum()))
             found.append(Supercell(n, n * len(atoms), float(distance), tuple(tuple(int(x) for x in row) for row in _full(matrix))))

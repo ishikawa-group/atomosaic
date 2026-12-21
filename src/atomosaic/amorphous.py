@@ -185,3 +185,98 @@ def _report(atoms, free, limits, density, target) -> Filling:
         coordination[cation] = round(float((d[close] < reach).sum() / (free & (symbols == cation)).sum()), 2)
     return Filling(atoms, int(free.sum()), float(density), float(target), nearest,
                    {"-".join(k): v for k, v in limits.items()}, coordination)
+
+
+@dataclass
+class Refined:
+    atoms: Atoms = field(repr=False)
+    cost_before: float
+    cost_after: float
+    accepted: int  # moves kept
+    coordination_before: dict[str, dict[int, int]]  # for every target, such as 'Si-O': {3: 10, 4: 90}
+    coordination_after: dict[str, dict[int, int]]
+
+
+def refine_coordination(atoms: Atoms, targets: dict[str, tuple[int, float]], bond_lengths: dict[str, float] | None = None,
+                        steps: int = 30000, step_A: float = 0.25, temperature: float = 0.5, seed: int = 0,
+                        min_distances: dict[str, float] | None = None) -> Refined:
+    """Move atoms of a random structure until their coordination numbers come close to chosen values.
+
+    ``targets`` maps a pair to (number, cutoff): ``{"Si-O": (4, 2.0), "O-Si": (2, 2.0)}`` asks for four O within 2.0 A of
+    every Si and two Si around every O. ``bond_lengths`` such as ``{"Si-O": 1.62}`` also pulls bonded pairs towards that
+    length. Single atoms are moved at random and a move is kept by the Metropolis rule while the temperature falls to zero;
+    no move may bring a pair closer than ``min_distances`` (the defaults of ``amorphous_box``). Only atoms of the part
+    'amorphous' move if the structure has parts. This is a geometric fit, not a simulation: anneal or relax the result.
+    """
+    rng = np.random.default_rng(seed)
+    out = atoms.copy()
+    symbols = np.array(out.get_chemical_symbols())
+    free = out.arrays["part"] == "amorphous" if "part" in out.arrays else np.ones(len(out), bool)
+    if not free.any():
+        raise ValueError("No atom may move.")
+    specs = []
+    for key, (number, cutoff) in targets.items():
+        a, b = key.split("-")
+        if a not in symbols or b not in symbols:
+            raise ValueError(f"{key}: the structure contains no {a if a not in symbols else b}.")
+        specs.append((key, symbols == a, symbols == b, int(number), float(cutoff), (bond_lengths or {}).get(key)))
+    limits = _limits(symbols, min_distances)
+    floor = np.array([[limits[tuple(sorted((p, q)))] for q in symbols] for p in sorted(set(symbols))])
+    row_of = {s: k for k, s in enumerate(sorted(set(symbols)))}
+    cell, pbc = out.cell.array, out.pbc
+    inverse = np.linalg.inv(cell)
+    heights = out.positions[free] @ (np.cross(cell[0], cell[1]) / np.linalg.norm(np.cross(cell[0], cell[1])))
+    window = (heights.min(), heights.max()) if not pbc[2] else None
+    normal = np.cross(cell[0], cell[1]) / np.linalg.norm(np.cross(cell[0], cell[1]))
+
+    def row(point):
+        v = out.positions - point
+        f = v @ inverse
+        f[:, pbc] -= np.round(f[:, pbc])
+        return np.linalg.norm(f @ cell, axis=1)
+
+    distance = np.array([row(p) for p in out.positions])
+    np.fill_diagonal(distance, np.inf)
+
+    def counts(spec, d=distance):
+        _, a, b, _, cutoff, _ = spec
+        return (d[np.ix_(a, b)] < cutoff).sum(axis=1)
+
+    def cost_of(d) -> float:
+        total = 0.0
+        for spec in specs:
+            _, a, b, number, cutoff, length = spec
+            block = d[np.ix_(a, b)]
+            total += float(((block < cutoff).sum(axis=1) - number) ** 2 @ np.ones(a.sum()))
+            if length is not None:
+                near = block[block < cutoff]
+                total += float((((near - length) / 0.1) ** 2).sum()) * 0.1
+        return total
+
+    def table(d) -> dict[str, dict[int, int]]:
+        from collections import Counter
+        return {spec[0]: dict(sorted(Counter(counts(spec, d).tolist()).items())) for spec in specs}
+
+    before, start_table, now, kept = cost_of(distance), table(distance), None, 0
+    now = before
+    movable = np.flatnonzero(free)
+    for step in range(steps):
+        k = movable[rng.integers(len(movable))]
+        trial = out.positions[k] + rng.normal(0, step_A, 3)
+        if window is not None:
+            h = trial @ normal
+            trial += (np.clip(h, *window) - h) * normal
+        new = row(trial)
+        new[k] = np.inf
+        if (new < floor[row_of[symbols[k]]]).any():
+            continue
+        old = distance[k].copy()
+        distance[k], distance[:, k] = new, new
+        then = cost_of(distance)
+        heat = temperature * (1 - step / steps)
+        if then <= now or (heat > 0 and rng.random() < np.exp(-(then - now) / heat)):
+            out.positions[k], now, kept = trial, then, kept + 1
+        else:
+            distance[k], distance[:, k] = old, old
+    out.wrap()
+    return Refined(out, before, now, kept, start_table, table(distance))

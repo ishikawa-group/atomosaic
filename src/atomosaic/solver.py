@@ -61,6 +61,15 @@ class NeighborRule(PairRule):
         return sum(max(self.low - n, n - self.high, 0) for n in (len(self.near.get(i, set()) & others) for i in where.get(self.a, set())))
 
 
+@dataclass(frozen=True)
+class BoundRule(PairRule):
+    """``low <= number of a with at least one b among their neighbours <= high``. The other a have none."""
+
+    def count(self, where: dict[str, set[int]]) -> int:
+        others = where.get(self.b, set())
+        return sum(1 for i in where.get(self.a, set()) if self.near.get(i, set()) & others)
+
+
 class Problem:
     def __init__(self, counts: list[CountRule], exclusions: list[ExclusionRule], pairs: list[PairRule] | None = None):
         self.counts, self.exclusions, self.pairs = counts, exclusions, pairs or []
@@ -212,6 +221,22 @@ class ExactSearch:
                         m.add(self.x[rule.a, i] == 0)
                     else:
                         m.add_linear_constraint(sum(near), rule.low, rule.high).only_enforce_if(self.x[rule.a, i])
+            elif isinstance(rule, BoundRule):
+                flags = []
+                for i, close in rule.near.items():
+                    if (rule.a, i) not in self.x:
+                        continue
+                    own, near = self.x[rule.a, i], [self.x[rule.b, j] for j in sorted(close) if (rule.b, j) in self.x]
+                    flag = m.new_bool_var("")
+                    m.add_implication(flag, own)
+                    if near:
+                        m.add_bool_or(near).only_enforce_if(flag)
+                        for v in near:
+                            m.add_bool_or([~own, ~v, flag])
+                    else:
+                        m.add(flag == 0)
+                    flags.append(flag)
+                m.add_linear_constraint(sum(flags), rule.low, rule.high)
             elif isinstance(rule, PairRule):
                 both = []
                 for i, close in rule.near.items():

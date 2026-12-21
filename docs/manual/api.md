@@ -31,11 +31,11 @@ Everything here can be imported from `atomosaic`, unless stated otherwise.
 .. autoclass:: atomosaic.Configuration
    :members: id, counts, sites, atoms
 .. autoclass:: atomosaic.Pool
-   :members: most_random, orientations, electrostatic_energies, lowest_electrostatic, relax, export
+   :members: most_random, orientations, electrostatic_energies, lowest_electrostatic, methods, relax, export
 .. autoclass:: atomosaic.Pair
    :members: difference
 .. autoclass:: atomosaic.PairSet
-   :members: relax, export
+   :members: methods, relax, export
 ```
 
 ## Supercells and slabs
@@ -62,6 +62,54 @@ Everything here can be imported from `atomosaic`, unless stated otherwise.
 .. autofunction:: atomosaic.coat
 .. autoclass:: atomosaic.Filling
 .. autoexception:: atomosaic.PackingError
+```
+
+```{eval-rst}
+.. autofunction:: atomosaic.refine_coordination
+.. autoclass:: atomosaic.Refined
+.. autofunction:: atomosaic.rdf
+.. autofunction:: atomosaic.coordination_numbers
+.. autofunction:: atomosaic.bond_angles
+.. autofunction:: atomosaic.nanoparticle
+```
+
+## Boundaries and interfaces
+
+```{eval-rst}
+.. autofunction:: atomosaic.mirror_boundaries
+.. autoclass:: atomosaic.Bicrystal
+.. autofunction:: atomosaic.match_interfaces
+.. autoclass:: atomosaic.Match
+   :members: build, check
+.. autoclass:: atomosaic.Matches
+   :members: workable
+```
+
+## Cells, series and migration
+
+```{eval-rst}
+.. autoclass:: atomosaic.CellOption
+.. autoclass:: atomosaic.CellOptions
+   :members: workable, best
+.. autoclass:: atomosaic.Series
+   :members: table, methods, export
+.. autofunction:: atomosaic.strain_series
+.. autofunction:: atomosaic.swap_species
+.. autofunction:: atomosaic.hydration_series
+.. autofunction:: atomosaic.find_hops
+.. autoclass:: atomosaic.Hop
+   :members: images
+.. autoclass:: atomosaic.Hops
+   :members: select, export
+```
+
+## Checking and reporting
+
+```{eval-rst}
+.. autofunction:: atomosaic.inspect_structure
+.. autoclass:: atomosaic.Report
+   :members: ok, errors, warnings, export
+.. autofunction:: atomosaic.methods_text
 ```
 
 ## Local environments

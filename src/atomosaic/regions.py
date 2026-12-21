@@ -92,6 +92,23 @@ class Region:
         return cls(select, f"within {width:g} A of the plane at {fraction:g}", ["near_plane", [fraction, width]])
 
     @classmethod
+    def grain_boundaries(cls, width: float) -> Region:
+        """Sites within ``width`` angstrom of either boundary of a bicrystal made with ``Builder.grain_boundary`` (at 0 and 0.5)."""
+        both = cls.near_plane(0.0, width) | cls.near_plane(0.5, width)
+        return cls(both._select, f"within {width:g} A of a grain boundary", ["grain_boundaries", [width]])
+
+    @classmethod
+    def outer(cls, depth_A: float) -> Region:
+        """For a particle or cluster: sites within ``depth_A`` of the outermost atom, measured from the centre of the atoms."""
+        def select(parent: Parent):
+            solid = parent.symbols != "X"
+            centre = parent.atoms.positions[solid].mean(axis=0)
+            r = np.linalg.norm(parent.atoms.positions - centre, axis=1)
+            return np.flatnonzero(r >= r[solid].max() - depth_A - 1e-6)
+
+        return cls(select, f"within {depth_A:g} A of the outside", ["outer", [depth_A]])
+
+    @classmethod
     def between(cls, low: float, high: float) -> Region:
         """Sites between two positions along the third cell vector, given as fractions from 0 to 1.
 

@@ -44,3 +44,27 @@ Three structures of a doped BaZrO₃ slab took about 2 s for 1,900 atoms, 9 s fo
 
 When rules are loose, placing atoms at random and discarding bad structures is faster. AtoMosaic is useful when rules are strict
 or cannot be met. Timings are in `docs/benchmark.md`.
+
+**Cells from the rules.** For every size the supercell with the farthest images is found as for `supercells()`. The rules are
+applied to it again and the defects are counted; only cells with whole numbers are kept.
+
+**Bound defects.** For every possible site of the bound species, a yes/no variable says whether it is occupied and has a
+partner within reach. The solver keeps the number of such sites at the requested value.
+
+**Series.** As for pairs, but the dopant must find a matching site in every region on the same background.
+
+**Migration.** Proton transfers end on the other oxygen with the O-H bond pointing back to where the proton came from; rotations
+use the same 26 directions as the placement. Steps are compared through the elements and the distances of all atoms within 4.5 A
+of the middle of the path.
+
+**Mirror boundaries.** The upper grain is the lower grain mirrored along the normal. For a grid of in-plane shifts, the closest
+contact across both boundaries is computed for every gap, and the smallest gap that keeps all contacts above the limit is taken.
+Sigma is h² + k² + l² divided by two until it is odd; the misorientation is the smallest angle among the cubic symmetry copies.
+
+**Lattice matching.** Every supercell of the substrate surface cell up to the area limit is reduced (Gauss reduction). Film lattice
+vectors of nearly the same lengths are paired, and the deformation that takes them onto the substrate cell gives the principal
+strains (singular values) and the turn.
+
+**Coordination fit.** One atom at a time is moved at random. A move is kept if it lowers the squared deviation of the coordination
+numbers (and of the bond lengths, if given), or with the Metropolis probability while the temperature falls linearly to zero.
+

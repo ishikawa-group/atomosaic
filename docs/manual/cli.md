@@ -1,6 +1,6 @@
 # Command line
 
-The command line opens the design page, shows structures and runs saved recipes again.
+The command line opens the design page, shows and checks structures, and runs saved recipes again.
 
 ## design
 
@@ -33,6 +33,22 @@ atomosaic view [-o OUTPUT] [--no-open] [files ...]
 atomosaic view start.extxyz end.extxyz
 atomosaic view POSCAR -o look.html --no-open
 ```
+
+## inspect
+
+```text
+atomosaic inspect [--slab | --bulk] [--end END] [--state EL=Q ...] [-o OUTPUT] file
+```
+
+| Argument | Meaning |
+|---|---|
+| `file` | any format ASE can read |
+| `--slab`, `--bulk` | say whether it is a slab; without them a gap of more than 5 A makes it one |
+| `--end` | final structure of a migration step, to check the two ends of a NEB |
+| `--state` | an oxidation state, such as `--state Ce=4`; may be repeated |
+| `-o`, `--output` | also save the report as `.json`, `.md` or `.html` |
+
+The exit status is 0 without errors and 2 with errors, so it can stop a script. See [Check a structure](guide/inspect.md).
 
 ## run
 

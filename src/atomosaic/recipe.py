@@ -12,7 +12,7 @@ from ase import Atoms
 from .builder import Builder
 from .regions import Region
 
-CALLS = ("generate", "generate_sqs", "pairs", "most_random", "lowest_electrostatic", "orientations")  # all that a recipe may ask for
+CALLS = ("generate", "generate_sqs", "pairs", "series", "most_random", "lowest_electrostatic", "orientations")  # all that a recipe may ask for
 PACKAGES = ("atomosaic", "ase", "numpy", "scipy", "spglib", "ortools")
 
 

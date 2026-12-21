@@ -25,7 +25,7 @@ from .parent import Parent
 from .protons import BondRule, place_protons
 from .regions import Region
 from .sampling import Draw
-from .solver import CountRule, ExclusionRule, NeighborRule, PairRule, Problem
+from .solver import BoundRule, CountRule, ExclusionRule, NeighborRule, PairRule, Problem
 from .sqs import PairOrder, optimise
 from .supercell import Supercell, find_supercells
 from .surface import FlatSlab, composition_note, conventional_cell, cut_slab, is_primitive, list_flat_slabs, list_terminations, polarity_note
@@ -105,9 +105,12 @@ class Builder:
         self._separations: list[tuple] = []
         self._quotas: list[tuple] = []
         self._pair_counts: list[tuple] = []
+        self._bonds: list[tuple] = []  # (a, b, angstrom, shell, count, fraction) of bound()
         self._adsorbates: list[AdsorbateRule] = []
         self._both_faces = False
         self._mixed: dict[int, dict] = {}  # partly occupied sites of the file; atoms carry the number in the array 'mixed'
+        self._first_rule = 0  # recipe steps from here on are rules, which cell_options() replays
+        self.boundary = None  # set by grain_boundary()
 
     # -- starting structures ----------------------------------------------------
     @classmethod
@@ -121,6 +124,7 @@ class Builder:
         made = cls(atoms, surface=surface, **options)
         made._mixed = mixed
         made._note("from_file", file=Path(path).name, surface=surface)
+        made._first_rule = len(made.recipe)
         return made
 
     def repeat(self, repeats) -> Builder:
@@ -159,6 +163,19 @@ class Builder:
         for element, share in (whole or {}).items():
             multiple = np.lcm(multiple, (exact(share) * len(self.parent.sites(element))).denominator)
         return find_supercells(self.parent.atoms, self.parent.surface, max_atoms, int(multiple))
+
+    def cell_options(self, max_atoms: int, min_image_A: float = 0.0, check: bool = False, time_limit: float = 10.0, diagonal: bool = False):
+        """Supercells in which the rules given so far give whole numbers of every defect.
+
+        Call it after the rules and before ``repeat()``: for every size up to ``max_atoms`` the supercell with the
+        farthest periodic images is taken, the rules are applied to it, and the numbers are counted. Use fractions,
+        not counts, so that the concentration stays the same. ``min_image_A`` drops cells whose images are closer.
+        With ``check=True`` the solver also tests whether the defects fit; this takes longer. Options that are better
+        than every smaller workable option are marked as best; pass ``option.matrix`` to ``repeat()``.
+        With ``diagonal=True`` only plain repeats such as 2 x 2 x 5 are tried, every shape of every size.
+        """
+        from .cells import cell_options
+        return cell_options(self, max_atoms, min_image_A, check, time_limit, diagonal)
 
     def strain(self, amount) -> Builder:
         """Stretch (positive) or compress (negative) the cell. 0.01 means 1 %.
@@ -254,6 +271,41 @@ class Builder:
             raise ValueError("This is a primitive cell, so Miller indices would not have their usual meaning. "
                              "Call conventional() first, or pass any_cell=True to use this cell as it is.")
 
+    def grain_boundary(self, plane, layers: int, repeat_xy=(1, 1), choice: int = 0, min_contact: float = 0.85, grid: int = 20,
+                       any_cell: bool = False) -> Builder:
+        """Make a periodic bicrystal with two mirror (symmetric tilt) boundaries on ``plane``, at 0 and 0.5 along c.
+
+        ``layers`` is the thickness of each grain in repeats of the plane. The gap and in-plane shift are chosen so that
+        no contact is shorter than ``min_contact`` times the same contact in the crystal; ``choice`` picks another shift
+        from the list made by ``boundaries.mirror_boundaries``. The grains are the parts 'lower' and 'upper'; choose
+        the boundaries with ``Region.grain_boundaries(width)``. Nothing is relaxed. ``boundary`` holds sigma and angle.
+        """
+        from .boundaries import mirror_boundaries
+        self._no_empty("grain_boundary()")
+        self._bulk_cell(any_cell)
+        found = mirror_boundaries(self.parent.atoms, plane, layers, repeat_xy, choice + 1, min_contact, grid)
+        if len(found) <= choice:
+            raise ValueError(f"Only {len(found)} different shifts were found; choice counts from 0.")
+        made = self._restart(found[choice].atoms, False, "grain_boundary", f"Grain boundary ({' '.join(map(str, plane))})", plane=list(plane),
+                             layers=layers, repeat_xy=list(repeat_xy), choice=choice, min_contact=min_contact, grid=grid, any_cell=any_cell)
+        made.boundary = found[choice]
+        made.remarks.append(str(found[choice]))
+        return made
+
+    def nanoparticle(self, radius_A: float, vacuum_A: float = 10.0, stoichiometric: bool = True, center: int = 0) -> Builder:
+        """Cut a roughly spherical particle of ``radius_A`` from the crystal and put it in a box with vacuum on every side.
+
+        With ``stoichiometric=True`` the particle keeps the composition of the crystal; see ``analysis.nanoparticle``.
+        Choose surface sites with ``Region.outer(depth_A)``. The box is periodic, so keep the vacuum large enough.
+        """
+        from .analysis import nanoparticle
+        self._no_empty("nanoparticle()")
+        if self.parent.surface:
+            raise ValueError("A nanoparticle is cut from a bulk crystal, not from a slab.")
+        ball = nanoparticle(self.parent.atoms, radius_A, vacuum_A, stoichiometric, center)
+        return self._restart(ball, False, "nanoparticle", f"Nanoparticle of {len(ball)} atoms", radius_A=radius_A, vacuum_A=vacuum_A,
+                             stoichiometric=stoichiometric, center=center)
+
     def add_amorphous_layer(self, composition: str, thickness_A: float, density_g_cm3: float, side: str = "top",
                             gap_A: float = 1.5, vacuum_total_A: float = 20.0, seed: int = 0,
                             min_distances: dict[str, float] | None = None) -> Builder:
@@ -306,7 +358,7 @@ class Builder:
 
     def _restart(self, atoms, surface, step, label, **details) -> Builder:
         if any((self._substitutions, self._compensation, self._vacancies, self._separations, self._quotas, self._pair_counts, self._adsorbates,
-                self._both_faces)):
+                self._both_faces, self._bonds)):
             raise ValueError(f"Call {step}() before adding any rules.")
         made = Builder(atoms, surface=surface, oxidation_states=self.oxidation_states)
         made.parent.history = [*self.parent.history, (label, made.parent.atoms)]
@@ -314,6 +366,7 @@ class Builder:
         if "mixed" in atoms.arrays:
             made._mixed = self._mixed
         made._note(step, **details)
+        made._first_rule = len(made.recipe)
         return made
 
     def _note(self, step: str, **details) -> None:
@@ -537,6 +590,37 @@ class Builder:
         self._note("neighbors_per_atom", a=a, b=b, min=min, max=max, shell=shell if angstrom is None else None, angstrom=angstrom)
         return self
 
+    def bound(self, a: str, to: str, *, count: int | None = None, fraction=None, shell: int = 1, angstrom: float | None = None) -> Builder:
+        """Set how many ``a`` have at least one ``to`` among their neighbours; all other ``a`` have none.
+
+        For example ``bound("H", to="Y", fraction=0.6)`` puts 60 % of the protons next to a Y and keeps the rest away from
+        every Y. ``fraction`` refers to all ``a`` of the cell. Neighbours are sites within the first ``shell`` shells,
+        or closer than ``angstrom``. Together with ``neighbors_per_atom`` this describes defect complexes, such as
+        Y-V_O-Y: ``neighbors_per_atom("V_O", "Y", count=2)``. Being neighbours says nothing about binding energies.
+        """
+        if (count is None) == (fraction is None):
+            raise ValueError("Give either count or fraction.")
+        share = None if fraction is None else exact(fraction)
+        if share is not None and not 0 <= share <= 1:
+            raise ValueError("fraction must be between 0 and 1.")
+        count = None if count is None else whole("count", count)
+        self._bonds.append((a, to, None if angstrom is None else float(angstrom), shell, count, share))
+        self._note("bound", a=a, to=to, count=count, fraction=share, shell=shell if angstrom is None else None, angstrom=angstrom)
+        return self
+
+    def _bound_counts(self, dopants, native) -> tuple[list[int], list[str]]:
+        """Whole numbers of bound atoms for every bound() rule, and any problems."""
+        numbers, problems = [], []
+        for a, b, _, _, count, share in self._bonds:
+            total = sum(n for s, n in zip(self._substitutions, dopants) if s.dopant == a) + native.get(a, 0)
+            wanted = Fraction(count) if count is not None else total * share
+            if wanted.denominator != 1:
+                problems.append(f"{written(share)} of {total} {a} is {amount(wanted)} {a} next to {b}, not a whole number")
+            elif wanted > total:
+                problems.append(f"{wanted} {a} next to {b} requested, but there are only {total} {a}")
+            numbers.append(int(wanted) if wanted.denominator == 1 else 0)
+        return numbers, problems
+
     def quota(self, species: str, region: Region, *, min: int = 0, max: int | None = None) -> Builder:
         """Limit how many of one species may sit in a region. A dopant on several elements is counted on all of them."""
         min, max = _limits(min, max)
@@ -637,6 +721,9 @@ class Builder:
             text += (f"within neighbour shell {shell}" if angstrom is None else f"closer than {angstrom:g} A")
             near = self._near(problem, a, b, angstrom, shell, text)
             problem.pairs.append(kind(text, a, b, near, low, len(p) ** 2 if high is None else high))
+        for (a, b, angstrom, shell, _, _), n in zip(self._bonds, self._bound_counts(dopants, native)[0]):
+            text = f"{n} {a} next to a {b} and the others not, " + (f"within neighbour shell {shell}" if angstrom is None else f"closer than {angstrom:g} A")
+            problem.pairs.append(BoundRule(text, a, b, self._near(problem, a, b, angstrom, shell, text), n, n))
         if self._both_faces:
             problem.swap = SideSwap(p, [*(area for rule in counts for _, area, _, _ in rule.terms)])
             problem.image = problem.swap.image
@@ -666,7 +753,7 @@ class Builder:
     def _check(self, time_limit: float) -> tuple[Plan, Problem | None]:
         if not self._substitutions and not self._vacancies and not self._adsorbates and not (self._compensation and self._compensation[0].charge):
             raise ValueError("Nothing to build. Call substitute(), vacancies() or adsorb() first.")
-        for species in {x for a, b, *_ in self._separations + self._pair_counts for x in (a, b)} | {q[0] for q in self._quotas}:
+        for species in {x for a, b, *_ in self._separations + self._pair_counts + self._bonds for x in (a, b)} | {q[0] for q in self._quotas}:
             self._hosts(species)
         sites: Counter = Counter()
         for s in self._substitutions:
@@ -674,6 +761,9 @@ class Builder:
         dopants, native, problems = self._numbers()
         if problems:
             return Plan("infeasible", dict(sites), reasons=problems + self.remarks, suggestions=self._suggest()), None
+        problems = self._bound_counts(dopants, native)[1]
+        if problems:
+            return Plan("infeasible", dict(sites), reasons=problems + self.remarks), None
         problem = self._problem(dopants, native)
         for species in native:
             if species in problem.eligible:
@@ -886,6 +976,16 @@ class Builder:
         return PairSet(self, plan, found, requested=n, seed=seed, stopped="complete" if len(found) == n else draw.stopped,
                        matched=matched, rejected=dict(rejected), steps=list(self.recipe),
                        calls=[{"call": "pairs", **_storable(call)}])
+
+    def series(self, n: int, species: str, regions, seed: int = 0, match=True, shells: int = 1, time_limit: float = 120.0):
+        """Series in which one dopant visits several regions, such as layers 1 to 5, on the same background.
+
+        ``regions`` is a list, or a dict whose keys name the members. The dopant starts in the first region and is moved
+        into each other one; all other defects and all coordinates stay the same. ``match`` and ``shells`` work as in
+        ``pairs()``, so every member has the same neighbouring defects around the moved dopant. Returns a ``Series``.
+        """
+        from .series import make_series
+        return make_series(self, n, species, regions, seed, match, shells, time_limit)
 
     def _ready(self) -> tuple[Plan, Problem]:
         plan, problem = self._check(20.0)

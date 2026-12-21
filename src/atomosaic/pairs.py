@@ -57,6 +57,11 @@ class PairSet:
     def named(self) -> list[tuple[str, Configuration]]:
         return [(f"pair_{k:04d}_{part}", getattr(p, part)) for k, p in enumerate(self, 1) for part in ("start", "end")]
 
+    def methods(self, versions: bool = True) -> str:
+        """A draft paragraph for the methods section of a paper; see ``methods_text``. Edit it before you use it."""
+        from .methods_text import methods_text
+        return methods_text(self, versions)
+
     def relax(self, calculator, **options):
         """Relax both members of every pair; see ``relax_all``."""
         from .relax import relax_all

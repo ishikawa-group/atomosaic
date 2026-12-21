@@ -5,7 +5,7 @@
 
 *From order to disorder, atom by atom.*
 
-AtoMosaic builds defect structures for atomistic simulation: doped crystals, surfaces, grain boundaries and disordered layers.
+AtoMosaic builds defect structures for atomistic simulation: doped crystals, surfaces, grain boundaries, interfaces, particles and disordered layers.
 You choose which sites may change and which rules must hold. It returns structures that obey them, or tells you which rules conflict.
 
 Manual: <https://ishikawa-group.github.io/atomosaic/>
@@ -44,10 +44,10 @@ atomosaic design
 
 | Step | What you can do |
 |---|---|
-| **1. Build** | CIF files with partial occupancy, optimal supercells, strain, surfaces without a dipole, grain boundaries, amorphous layers |
-| **2. Add defects** | dopants, vacancies, protons, interstitials and adsorbates, with charge balance and rules for regions, distances and clustering |
-| **3. Generate** | sets of different structures, special quasirandom structures, or matched pairs with one dopant in two places |
-| **4. Use** | offline 3D viewer; VASP, GPUMD and LAMMPS files; a permanent ID for every site |
+| **1. Build** | CIF files with partial occupancy, optimal supercells, strain, surfaces without a dipole, mirror (symmetric tilt) grain boundaries, film-on-substrate interfaces by lattice matching, nanoparticles, amorphous layers with a coordination fit; any other boundary read from a file |
+| **2. Add defects** | dopants, vacancies, protons, interstitials and adsorbates, with charge balance and rules for regions, distances, clustering and defect complexes; supercells chosen from the rules |
+| **3. Generate** | sets of different structures, special quasirandom structures, matched pairs and series with one dopant in several places, strain, element and hydration series, migration steps for NEB |
+| **4. Use** | structure checks, offline 3D viewer, VASP, GPUMD and LAMMPS files, a draft methods text, a permanent ID for every site |
 
 The structures are unrelaxed starting points, not a thermodynamic ensemble.
 
@@ -60,9 +60,9 @@ pip install ".[docs]"
 sh docs/manual/build_site.sh
 ```
 
-Then open `docs/_build/html/index.html`. Complete scripts are in [examples](docs/manual/tutorials.md).
+Then open `docs/_build/site/index.html`. Complete scripts are in [examples](docs/manual/tutorials.md).
 
-This is development version 0.1.0.
+This is version 0.1.0. The [changelog](CHANGELOG.md) lists what it contains; the tools added last are tested on small examples only.
 
 ## Citation
 

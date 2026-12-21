@@ -1,0 +1,14 @@
+{
+  "title": "AtoMosaic: defect structures for atomistic simulation under chemical and spatial constraints",
+  "upload_type": "software",
+  "description": "AtoMosaic builds defect structures for atomistic simulation: doped crystals, surfaces, grain boundaries, interfaces, particles and disordered layers. The user chooses which sites may change and which rules must hold. It returns structures that obey them, or says which rules conflict. Manual: https://ishikawa-group.github.io/atomosaic/",
+  "creators": [
+    {
+      "name": "Yang, Long",
+      "affiliation": "Institute of Science Tokyo"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["atomistic simulation", "point defects", "doping", "surfaces", "grain boundaries", "interfaces", "constraint programming"],
+  "language": "eng"
+}
